@@ -8,7 +8,7 @@ Jatin Bohra
 
 ## Background
 
-This repository is my own rebuild of a team course project (AIML-23, with Sarthak Panwar and Devanshu Negi). This repository rebuilds the pipeline to fix the original version's issues: data leakage from preprocessing fit before the split, a random split on time-series data, outlier removal that dropped the high-usage peaks, and a bug in the MSE calculation.
+This repository is my own rebuild of a team course project. This repository rebuilds the pipeline to fix the original version's issues: data leakage from preprocessing fit before the split, a random split on time-series data, outlier removal that dropped the high-usage peaks, and a bug in the MSE calculation.
 
 ## Dataset
 
