@@ -1,18 +1,18 @@
-# \# Energy Usage Prediction
+# Energy Usage Prediction
 
 # 
 
-# A machine learning regression project that predicts \*\*appliance energy consumption (Wh)\*\* from temperature, humidity, weather and time-of-day readings.
+# A machine learning regression project that predicts appliance energy consumption (Wh)from temperature, humidity, weather and time-of-day readings.
 
 # 
 
-# \## Author
+# Author
 
 # Jatin Bohra
 
 # 
 
-# \## Background
+# Background
 
 # This repository is my own rebuild of a team course project (AIML-23,
 
@@ -28,7 +28,7 @@
 
 # 
 
-# \## Dataset
+# Dataset
 
 # `energy\_usage.csv`: 14,000 records taken at 10-minute intervals.
 
@@ -50,25 +50,25 @@
 
 # 
 
-# \## Pipeline
+# Pipeline
 
-# 1\. \*\*EDA\*\*: distributions, correlation heatmap, average usage by hour and by month
+# 1 EDA: distributions, correlation heatmap, average usage by hour and by month
 
-# 2\. \*\*Cleaning\*\*: drop rows with no target, remove duplicates, fill missing values
+# 2 Cleaning: drop rows with no target, remove duplicates, fill missing values
 
-# 3\. \*\*Outlier handling\*\*
+# 3 Outlier handling
 
-# 4\. \*\*Scaling\*\*: `StandardScaler`
+# 4 Scaling: `StandardScaler`
 
-# 5\. \*\*Feature selection\*\*: Forward Selection, Backward Elimination, PCA
+# 5 Feature selection: Forward Selection, Backward Elimination, PCA
 
-# 6\. \*\*Models\*\*: Linear Regression (baseline), Random Forest, Gradient Boosting
+# 6 Models: Linear Regression (baseline), Random Forest, Gradient Boosting
 
-# 7\. \*\*Evaluation\*\*: MAE, RMSE, R²
+# 7 Evaluation: MAE, RMSE, R²
 
 # 
 
-# \## Results from the original version (before fixes)
+# Results from the original version (before fixes)
 
 # | Model | MAE (Wh) | RMSE (Wh) | R² |
 
@@ -86,25 +86,25 @@
 
 # 
 
-# \## How to run
+# How to run
 
 # ```bash
 
 # pip install -r requirements.txt
 
-# jupyter notebook energy\_usage\_prediction.ipynb
+# jupyter notebook energy usage prediction.ipynb
 
 # ```
 
 # 
 
-# \## Planned improvements
+# Planned improvements
 
-# \- Use a scikit-learn `Pipeline` so all preprocessing is fit on the training data only
+# Use a scikit-learn `Pipeline` so all preprocessing is fit on the training data only
 
-# \- Split by time and tune settings with `TimeSeriesSplit`
+# Split by time and tune settings with `TimeSeriesSplit`
 
-# \- Log-transform the skewed target
+# Log-transform the skewed target
 
-# \- Add a simple median-prediction baseline to compare against
+#  Add a simple median-prediction baseline to compare against
 
