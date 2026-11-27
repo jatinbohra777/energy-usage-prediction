@@ -1,110 +1,95 @@
-# Energy Usage Prediction
+Energy Usage Prediction
+ 
+ A machine learning regression project that predicts appliance energy consumption (Wh)from temperature, humidity, weather and time-of-day readings.
 
-# 
+ 
 
-# A machine learning regression project that predicts appliance energy consumption (Wh)from temperature, humidity, weather and time-of-day readings.
+Author : Jatin Bohra
+ 
+Background
 
-# 
+This repository is my own rebuild of a team course project (AIML-23,
 
-# Author
+with Sarthak Panwar and Devanshu Negi). I rewrote the pipeline
 
-# Jatin Bohra
+myself to fix the original version's issues: data leakage from
 
-# 
+preprocessing fit before the split, a random split on time-series data,
 
-# Background
+outlier removal that dropped the high-usage peaks, and a bug in the MSE
 
-# This repository is my own rebuild of a team course project (AIML-23,
+calculation.
+ 
 
-# with Sarthak Panwar and Devanshu Negi). I rewrote the pipeline
+Dataset
 
-# myself to fix the original version's issues: data leakage from
+energy\_usage.csv : 14,000 records taken at 10-minute intervals.
 
-# preprocessing fit before the split, a random split on time-series data,
 
-# outlier removal that dropped the high-usage peaks, and a bug in the MSE
+| Group | Columns |
+|---|---|
 
-# calculation.
+| Target | `Appliances` (Wh) |
 
-# 
+| Indoor temperature | `T1`–`T5` |
 
-# Dataset
+| Indoor humidity | `RH\_1`–`RH\_5` |
 
-# `energy\_usage.csv`: 14,000 records taken at 10-minute intervals.
+| Weather | `T\_out`, `RH\_out`, `Press\_mm\_hg`, `Windspeed`, `Visibility`, `Tdewpoint` |
 
-# 
+| Other | `lights`, plus `hour` and `month` taken from `date` |
 
-# | Group | Columns |
+ 
+ Pipeline
 
-# |---|---|
+1 EDA: distributions, correlation heatmap, average usage by hour and by month
 
-# | Target | `Appliances` (Wh) |
+2 Cleaning: drop rows with no target, remove duplicates, fill missing values
 
-# | Indoor temperature | `T1`–`T5` |
+3 Outlier handling
 
-# | Indoor humidity | `RH\_1`–`RH\_5` |
+4 Scaling: `StandardScaler`
 
-# | Weather | `T\_out`, `RH\_out`, `Press\_mm\_hg`, `Windspeed`, `Visibility`, `Tdewpoint` |
+5 Feature selection: Forward Selection, Backward Elimination, PCA
 
-# | Other | `lights`, plus `hour` and `month` taken from `date` |
+6 Models: Linear Regression (baseline), Random Forest, Gradient Boosting
 
-# 
+7 Evaluation: MAE, RMSE, R²
+ 
 
-# Pipeline
+Results from the original version (before fixes)
 
-# 1 EDA: distributions, correlation heatmap, average usage by hour and by month
+| Model | MAE (Wh) | RMSE (Wh) | R² |
 
-# 2 Cleaning: drop rows with no target, remove duplicates, fill missing values
+|---|---|---|---|
 
-# 3 Outlier handling
+| Linear Regression | 20.77 | 27.54 | 0.197 |
 
-# 4 Scaling: `StandardScaler`
+| Random Forest | 13.78 | 19.79 | 0.585 |
 
-# 5 Feature selection: Forward Selection, Backward Elimination, PCA
+| Gradient Boosting | 16.56 | 23.00 | 0.440 |
+ 
 
-# 6 Models: Linear Regression (baseline), Random Forest, Gradient Boosting
+> These scores are likely too optimistic because of the leakage and random split described above. I'll add the rebuilt version's results here when they're ready.
+ 
 
-# 7 Evaluation: MAE, RMSE, R²
+How to run
 
-# 
+ ```bash
 
-# Results from the original version (before fixes)
+ pip install -r requirements.txt
 
-# | Model | MAE (Wh) | RMSE (Wh) | R² |
+jupyter notebook energy usage prediction.ipynb
 
-# |---|---|---|---|
+``` 
 
-# | Linear Regression | 20.77 | 27.54 | 0.197 |
+Planned improvements
 
-# | Random Forest | 13.78 | 19.79 | 0.585 |
+Use a scikit-learn `Pipeline` so all preprocessing is fit on the training data only
 
-# | Gradient Boosting | 16.56 | 23.00 | 0.440 |
+Split by time and tune settings with `TimeSeriesSplit`
 
-# 
+Log-transform the skewed target
 
-# > These scores are likely too optimistic because of the leakage and random split described above. I'll add the rebuilt version's results here when they're ready.
-
-# 
-
-# How to run
-
-# ```bash
-
-# pip install -r requirements.txt
-
-# jupyter notebook energy usage prediction.ipynb
-
-# ```
-
-# 
-
-# Planned improvements
-
-# Use a scikit-learn `Pipeline` so all preprocessing is fit on the training data only
-
-# Split by time and tune settings with `TimeSeriesSplit`
-
-# Log-transform the skewed target
-
-#  Add a simple median-prediction baseline to compare against
+Add a simple median-prediction baseline to compare against
 
